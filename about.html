@@ -8,10 +8,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
-
     <link rel="icon" href="pictures/favicon.png" type="image/png" />
     <style>
-      /* Base Styles - Enhanced from Home Page */
+      /* Home Page */
       :root {
         --primary: #2563eb;
         --secondary: #7c3aed;
@@ -35,7 +34,7 @@
 
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 90px; /* Add padding for sticky header */
+        scroll-padding-top: 90px;
       }
 
       body {
@@ -49,7 +48,7 @@
         background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
         min-height: 100vh;
         overflow-x: hidden;
-        padding-top: 90px; /* Space for fixed header */
+        padding-top: 90px;
       }
 
       .container {
@@ -67,7 +66,7 @@
         display: flex;
         flex-direction: column;
         background: linear-gradient(135deg, var(--primary), var(--secondary));
-        margin-top: -90px; /* Compensate for body padding */
+        margin-top: -90px;
       }
 
       .hero-background {
@@ -97,13 +96,13 @@
         z-index: 2;
       }
 
-      /* ENHANCED NAVIGATION - STICKY WITH GLASS EFFECT */
+      /* ENHANCED NAVIGATION */
       nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 20px 40px;
-        position: fixed; /* Changed to fixed */
+        position: fixed;
         top: 0;
         left: 0;
         right: 0;
@@ -128,7 +127,6 @@
         }
       }
 
-      /* Header background effect */
       nav::before {
         content: "";
         position: absolute;
@@ -165,7 +163,7 @@
         border-radius: var(--radius);
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(94, 44, 44, 0.2);
       }
 
       .logo:hover {
@@ -357,7 +355,7 @@
       /* Enhanced Hero Section */
       .about-hero {
         text-align: center;
-        padding: 180px 20px 80px; /* Increased top padding for fixed header */
+        padding: 180px 20px 80px;
         max-width: 900px;
         margin: 0 auto;
         position: relative;
@@ -433,7 +431,7 @@
         transform: scale(1.05);
       }
 
-      /* Responsive Design */
+      /* Responsive Design - Header */
       @media (max-width: 1200px) {
         nav {
           padding: 20px 30px;
@@ -589,11 +587,10 @@
         }
       }
 
-      /* Rest of your existing styles remain the same below... */
       /* Section Styles */
       .section-title {
         text-align: center;
-        margin-bottom: 80px;
+        margin-bottom: 60px;
         position: relative;
       }
 
@@ -626,16 +623,52 @@
       }
 
       section {
-        padding: 120px 0;
+        padding: 80px 0;
       }
 
-      /* Enhanced About Intro Section */
+      @media (max-width: 768px) {
+        section {
+          padding: 60px 0;
+        }
+
+        .section-title {
+          margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+          font-size: 2.5rem;
+        }
+
+        .section-title p {
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        section {
+          padding: 40px 0;
+        }
+
+        .section-title {
+          margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        .section-title p {
+          font-size: 1rem;
+        }
+      }
+
+      /* Enhanced About Intro Section - FIXED GRID */
       .about-intro {
         background: white;
         border-radius: var(--radius-lg);
-        padding: 80px 60px;
+        padding: 60px 40px;
         box-shadow: var(--shadow-xl);
-        margin-bottom: 80px;
+        margin-bottom: 60px;
         position: relative;
         overflow: hidden;
       }
@@ -652,9 +685,9 @@
 
       .about-intro h2 {
         text-align: center;
-        margin-bottom: 40px;
+        margin-bottom: 30px;
         color: var(--primary);
-        font-size: 2.8rem;
+        font-size: 2.5rem;
         position: relative;
         display: inline-block;
         width: 100%;
@@ -672,22 +705,62 @@
         border-radius: 2px;
       }
 
+      /* FIXED GRID SYSTEM */
       .intro-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 40px;
-        margin-top: 60px;
+        grid-template-columns: repeat(2, 1fr); /* Default: 2 columns */
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      @media (min-width: 992px) {
+        .intro-grid {
+          grid-template-columns: repeat(3, 1fr); /* Desktop: 3 columns */
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .intro-grid {
+          grid-template-columns: 1fr; /* Mobile: 1 column */
+          gap: 20px;
+        }
+
+        .about-intro {
+          padding: 40px 20px;
+          margin-bottom: 40px;
+        }
+
+        .about-intro h2 {
+          font-size: 2rem;
+          margin-bottom: 25px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .intro-grid {
+          gap: 15px;
+        }
+
+        .about-intro {
+          padding: 30px 15px;
+        }
+
+        .about-intro h2 {
+          font-size: 1.8rem;
+        }
       }
 
       .intro-card {
         text-align: center;
-        padding: 50px 30px;
-        border-radius: var(--radius-lg);
+        padding: 30px 20px;
+        border-radius: var(--radius);
         background: var(--light);
         transition: var(--transition);
         border: 1px solid #e2e8f0;
         position: relative;
         overflow: hidden;
+        width: 100%;
       }
 
       .intro-card::before {
@@ -702,7 +775,7 @@
       }
 
       .intro-card:hover {
-        transform: translateY(-15px) scale(1.02);
+        transform: translateY(-10px) scale(1.02);
         box-shadow: var(--shadow-xl);
       }
 
@@ -711,36 +784,56 @@
       }
 
       .intro-icon {
-        font-size: 3.5rem;
-        margin-bottom: 30px;
+        font-size: 3rem;
+        margin-bottom: 20px;
         background: linear-gradient(135deg, var(--primary), var(--secondary));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        height: 80px;
+        height: 60px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       .intro-card h3 {
-        font-size: 1.6rem;
-        margin-bottom: 20px;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
         color: var(--dark);
+        line-height: 1.3;
       }
 
       .intro-card p {
         color: #64748b;
-        line-height: 1.7;
-        font-size: 1.05rem;
+        line-height: 1.6;
+        font-size: 1rem;
+        margin: 0;
       }
 
-      /* Enhanced Countries Registration Section */
+      @media (max-width: 768px) {
+        .intro-icon {
+          font-size: 2.5rem;
+          height: 50px;
+          margin-bottom: 15px;
+        }
+
+        .intro-card h3 {
+          font-size: 1.3rem;
+          margin-bottom: 10px;
+        }
+
+        .intro-card p {
+          font-size: 0.95rem;
+          line-height: 1.5;
+        }
+      }
+
+      /* Enhanced Countries Registration Section - FIXED GRID */
       .countries-section {
         background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-        padding: 80px 40px;
-        border-radius: var(--radius-lg);
-        margin: 80px 0;
+        padding: 60px 20px;
+        border-radius: var(--radius);
+        margin: 60px 0;
         position: relative;
         overflow: hidden;
       }
@@ -759,24 +852,52 @@
         );
       }
 
+      /* FIXED COUNTRIES GRID */
       .countries-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-        margin-top: 60px;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
         position: relative;
         z-index: 1;
       }
 
+      @media (max-width: 768px) {
+        .countries-grid {
+          grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+          gap: 20px;
+        }
+
+        .countries-section {
+          padding: 40px 15px;
+          margin: 40px 0;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .countries-grid {
+          grid-template-columns: 1fr; /* 1 column on mobile */
+          gap: 15px;
+          max-width: 350px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
       .country-card {
         background: white;
-        border-radius: var(--radius-lg);
-        padding: 40px 30px;
+        border-radius: var(--radius);
+        padding: 25px 20px;
         box-shadow: var(--shadow);
         transition: var(--transition);
         text-align: center;
         position: relative;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 320px;
       }
 
       .country-card::before {
@@ -791,7 +912,7 @@
       }
 
       .country-card:hover {
-        transform: translateY(-10px);
+        transform: translateY(-8px);
         box-shadow: var(--shadow-xl);
       }
 
@@ -800,8 +921,8 @@
       }
 
       .country-flag {
-        font-size: 4rem;
-        margin-bottom: 25px;
+        font-size: 3.5rem;
+        margin-bottom: 15px;
         animation: float 3s ease-in-out infinite;
       }
 
@@ -811,37 +932,53 @@
           transform: translateY(0);
         }
         50% {
-          transform: translateY(-10px);
+          transform: translateY(-8px);
         }
       }
 
+      .country-info {
+        width: 100%;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
       .country-info h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
         color: var(--dark);
+        line-height: 1.3;
       }
 
       .country-info p {
         color: #64748b;
-        margin-bottom: 15px;
-        line-height: 1.6;
-        font-size: 1.05rem;
+        margin-bottom: 10px;
+        line-height: 1.5;
+        font-size: 0.95rem;
+        flex: 1;
       }
 
       .certificate-btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         background: linear-gradient(135deg, var(--primary), var(--secondary));
         color: white;
-        padding: 14px 28px;
+        padding: 12px 20px;
         border-radius: 50px;
         text-decoration: none;
         font-weight: 600;
         transition: var(--transition);
-        margin-top: 20px;
+        margin-top: 15px;
         border: none;
         cursor: pointer;
+        font-size: 0.95rem;
+        justify-content: center;
+        width: 100%;
+        max-width: 200px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .certificate-btn:hover {
@@ -849,14 +986,40 @@
         box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
       }
 
-      /* Enhanced Registration Guide */
+      @media (max-width: 768px) {
+        .country-card {
+          padding: 20px 15px;
+          min-height: 280px;
+        }
+
+        .country-flag {
+          font-size: 3rem;
+          margin-bottom: 10px;
+        }
+
+        .country-info h3 {
+          font-size: 1.3rem;
+        }
+
+        .country-info p {
+          font-size: 0.9rem;
+        }
+
+        .certificate-btn {
+          padding: 10px 15px;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Enhanced Registration Guide - FIXED FOR MOBILE */
       .registration-guide {
         background: white;
-        border-radius: var(--radius-lg);
-        padding: 80px 60px;
+        border-radius: var(--radius);
+        padding: 50px 30px;
         box-shadow: var(--shadow-xl);
         position: relative;
         overflow: hidden;
+        margin-bottom: 60px;
       }
 
       .registration-guide::before {
@@ -871,14 +1034,14 @@
 
       .steps-container {
         max-width: 900px;
-        margin: 60px auto 0;
+        margin: 40px auto 0;
       }
 
       .step {
         display: flex;
-        align-items: flex-start;
-        margin-bottom: 50px;
-        padding-bottom: 50px;
+        flex-direction: column;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
         border-bottom: 2px dashed #e2e8f0;
         position: relative;
         animation: fadeIn 0.6s ease-out forwards;
@@ -892,83 +1055,109 @@
         padding-bottom: 0;
       }
 
+      .step-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
       .step-number {
         background: linear-gradient(135deg, var(--primary), var(--secondary));
         color: white;
-        width: 60px;
-        height: 60px;
+        width: 50px;
+        height: 50px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
-        font-size: 1.5rem;
-        margin-right: 40px;
+        font-size: 1.3rem;
+        margin-right: 20px;
         flex-shrink: 0;
-        box-shadow: var(--shadow-lg);
+        box-shadow: var(--shadow);
         transition: var(--transition);
       }
 
-      .step:hover .step-number {
-        transform: scale(1.1) rotate(5deg);
-      }
-
       .step-content h3 {
-        font-size: 1.8rem;
-        margin-bottom: 20px;
+        font-size: 1.5rem;
+        margin-bottom: 15px;
         color: var(--dark);
         position: relative;
-        padding-left: 15px;
+        padding-left: 0;
       }
 
       .step-content h3::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 5px;
-        height: 80%;
-        background: var(--accent);
-        border-radius: 2px;
+        display: none;
       }
 
       .step-content p {
         color: #64748b;
-        margin-bottom: 20px;
-        line-height: 1.8;
-        font-size: 1.1rem;
+        margin-bottom: 15px;
+        line-height: 1.6;
+        font-size: 1rem;
       }
 
       .step-content ul {
-        padding-left: 25px;
-        margin: 25px 0;
+        padding-left: 20px;
+        margin: 15px 0;
       }
 
       .step-content li {
-        margin-bottom: 15px;
+        margin-bottom: 10px;
         color: #475569;
-        line-height: 1.6;
-        font-size: 1.1rem;
+        line-height: 1.5;
+        font-size: 0.95rem;
         position: relative;
       }
 
       .step-content li::before {
         content: "✓";
         position: absolute;
-        left: -25px;
+        left: -20px;
         color: var(--success);
         font-weight: bold;
-        font-size: 1.2rem;
+        font-size: 1rem;
       }
 
-      /* Enhanced Activation Fees Section */
+      @media (max-width: 768px) {
+        .registration-guide {
+          padding: 30px 20px;
+          margin-bottom: 40px;
+        }
+
+        .steps-container {
+          margin: 30px auto 0;
+        }
+
+        .step {
+          margin-bottom: 30px;
+          padding-bottom: 30px;
+        }
+
+        .step-number {
+          width: 45px;
+          height: 45px;
+          font-size: 1.2rem;
+          margin-right: 15px;
+        }
+
+        .step-content h3 {
+          font-size: 1.3rem;
+        }
+
+        .step-content p,
+        .step-content li {
+          font-size: 0.95rem;
+        }
+      }
+
+      /* Enhanced Activation Fees Section - FIXED FOR MOBILE */
       .fees-section {
         background: linear-gradient(135deg, var(--primary), var(--secondary));
         color: white;
-        padding: 100px 0;
-        border-radius: var(--radius-lg);
-        margin: 100px 0;
+        padding: 60px 0;
+        border-radius: var(--radius);
+        margin: 60px 0;
         position: relative;
         overflow: hidden;
       }
@@ -994,9 +1183,10 @@
 
       .fees-table-container {
         overflow-x: auto;
-        margin-top: 60px;
+        margin-top: 40px;
         border-radius: var(--radius);
         box-shadow: var(--shadow-xl);
+        -webkit-overflow-scrolling: touch;
       }
 
       .fees-table {
@@ -1005,24 +1195,26 @@
         background: white;
         border-radius: var(--radius);
         overflow: hidden;
-        min-width: 600px;
+        min-width: 500px;
       }
 
       .fees-table th {
         background: var(--dark);
         color: white;
-        padding: 25px;
+        padding: 20px 15px;
         text-align: left;
         font-weight: 700;
-        font-size: 1.1rem;
+        font-size: 1rem;
         border-bottom: 3px solid var(--accent);
+        white-space: nowrap;
       }
 
       .fees-table td {
-        padding: 25px;
+        padding: 20px 15px;
         border-bottom: 1px solid #e2e8f0;
         color: var(--dark);
-        font-size: 1.1rem;
+        font-size: 1rem;
+        white-space: nowrap;
       }
 
       .fees-table tr:nth-child(even) {
@@ -1036,19 +1228,40 @@
       }
 
       .country-flag-small {
-        font-size: 1.8rem;
-        margin-right: 15px;
+        font-size: 1.5rem;
+        margin-right: 10px;
         vertical-align: middle;
       }
 
-      /* Enhanced CTA Section */
+      @media (max-width: 768px) {
+        .fees-section {
+          padding: 40px 0;
+          margin: 40px 0;
+        }
+
+        .fees-table {
+          min-width: 400px;
+        }
+
+        .fees-table th,
+        .fees-table td {
+          padding: 15px 10px;
+          font-size: 0.95rem;
+        }
+
+        .country-flag-small {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* Enhanced CTA Section - FIXED FOR MOBILE */
       .cta-section {
         background: linear-gradient(135deg, var(--secondary), var(--primary));
         color: white;
         text-align: center;
-        padding: 100px 40px;
-        border-radius: var(--radius-lg);
-        margin: 100px 0;
+        padding: 60px 20px;
+        border-radius: var(--radius);
+        margin: 60px 0;
         position: relative;
         overflow: hidden;
       }
@@ -1064,35 +1277,38 @@
       }
 
       .cta-section h2 {
-        font-size: 3.5rem;
-        margin-bottom: 30px;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
         line-height: 1.2;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
       }
 
       .cta-section p {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
         max-width: 700px;
-        margin: 0 auto 50px;
+        margin: 0 auto 30px;
         opacity: 0.95;
-        line-height: 1.6;
+        line-height: 1.5;
       }
 
       .cta-button {
         display: inline-flex;
         align-items: center;
-        gap: 15px;
+        gap: 12px;
         background: var(--accent);
         color: var(--dark);
-        padding: 24px 50px;
-        font-size: 1.3rem;
-        font-weight: 800;
+        padding: 18px 35px;
+        font-size: 1.2rem;
+        font-weight: 700;
         border-radius: 50px;
         text-decoration: none;
         transition: var(--transition);
         box-shadow: var(--shadow-lg);
         position: relative;
         overflow: hidden;
+        width: 100%;
+        max-width: 350px;
+        justify-content: center;
       }
 
       .cta-button::before {
@@ -1117,15 +1333,52 @@
 
       .cta-button:hover {
         background: #fbbf24;
-        transform: translateY(-8px) scale(1.05);
+        transform: translateY(-5px) scale(1.03);
         box-shadow: var(--shadow-xl);
+      }
+
+      @media (max-width: 768px) {
+        .cta-section {
+          padding: 40px 15px;
+          margin: 40px 0;
+        }
+
+        .cta-section h2 {
+          font-size: 2rem;
+        }
+
+        .cta-section p {
+          font-size: 1.1rem;
+          margin-bottom: 25px;
+        }
+
+        .cta-button {
+          padding: 16px 25px;
+          font-size: 1.1rem;
+          max-width: 300px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cta-section h2 {
+          font-size: 1.8rem;
+        }
+
+        .cta-section p {
+          font-size: 1rem;
+        }
+
+        .cta-button {
+          padding: 14px 20px;
+          font-size: 1rem;
+        }
       }
 
       /* Enhanced Footer */
       footer {
         background: var(--dark);
         color: white;
-        padding: 80px 0 40px;
+        padding: 60px 0 30px;
         text-align: center;
         position: relative;
         overflow: hidden;
@@ -1143,10 +1396,10 @@
 
       .payments {
         background: rgba(255, 255, 255, 0.1);
-        padding: 30px;
+        padding: 25px 20px;
         border-radius: var(--radius);
-        margin-bottom: 50px;
-        max-width: 600px;
+        margin-bottom: 40px;
+        max-width: 500px;
         margin-left: auto;
         margin-right: auto;
         backdrop-filter: blur(10px);
@@ -1155,17 +1408,17 @@
 
       .payments strong {
         color: var(--accent);
-        font-size: 1.3rem;
+        font-size: 1.2rem;
         display: block;
-        margin-top: 10px;
+        margin-top: 8px;
       }
 
       .footer-links {
         display: flex;
-        justify-content: center;
-        gap: 40px;
-        margin-bottom: 50px;
         flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
       }
 
       .footer-links a {
@@ -1173,12 +1426,13 @@
         text-decoration: none;
         font-weight: 600;
         transition: var(--transition);
-        font-size: 1.1rem;
-        padding: 12px 24px;
+        font-size: 1rem;
+        padding: 10px 20px;
         border-radius: 30px;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
+        white-space: nowrap;
       }
 
       .footer-links a:hover {
@@ -1189,11 +1443,42 @@
 
       .copyright {
         color: #94a3b8;
-        font-size: 1rem;
-        margin-top: 40px;
-        padding-top: 40px;
+        font-size: 0.9rem;
+        margin-top: 30px;
+        padding-top: 30px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        footer {
+          padding: 40px 0 20px;
+        }
+
+        .payments {
+          padding: 20px 15px;
+          margin-bottom: 30px;
+        }
+
+        .payments strong {
+          font-size: 1.1rem;
+        }
+
+        .footer-links {
+          gap: 10px;
+          margin-bottom: 30px;
+        }
+
+        .footer-links a {
+          padding: 8px 15px;
+          font-size: 0.95rem;
+        }
+
+        .copyright {
+          font-size: 0.85rem;
+          margin-top: 20px;
+          padding-top: 20px;
+        }
       }
 
       /* Animations */
@@ -1205,7 +1490,8 @@
       }
 
       .intro-card,
-      .country-card {
+      .country-card,
+      .step {
         animation: fadeIn 0.6s ease-out forwards;
         opacity: 0;
         transform: translateY(30px);
@@ -1316,7 +1602,6 @@
       </div>
     </header>
 
-    <!-- The rest of your HTML remains the same... -->
     <!-- Enhanced About Intro Section -->
     <section class="container">
       <div class="about-intro">
@@ -1324,10 +1609,10 @@
         <p
           style="
             text-align: center;
-            font-size: 1.3rem;
-            margin-bottom: 50px;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
             color: #64748b;
-            line-height: 1.8;
+            line-height: 1.6;
           "
         >
           Mulastar Agencies is quickly becoming one of Africa's most reliable
@@ -1434,9 +1719,11 @@
       <div class="registration-guide">
         <div class="steps-container">
           <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
+            <div class="step-header">
+              <div class="step-number">1</div>
               <h3>Visit the Registration Page</h3>
+            </div>
+            <div class="step-content">
               <p>
                 Go to our official registration page using the link below to
                 begin your journey.
@@ -1453,9 +1740,11 @@
           </div>
 
           <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
+            <div class="step-header">
+              <div class="step-number">2</div>
               <h3>Fill in Your Details</h3>
+            </div>
+            <div class="step-content">
               <p>
                 Provide the following information accurately in the registration
                 form:
@@ -1494,9 +1783,11 @@
           </div>
 
           <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
+            <div class="step-header">
+              <div class="step-number">3</div>
               <h3>Complete Activation Payment</h3>
+            </div>
+            <div class="step-content">
               <p>
                 You will be redirected to the payment page. Click "ACTIVATE" and
                 follow the prompts.
@@ -1535,7 +1826,7 @@
               <tr>
                 <th>Country</th>
                 <th>Activation Fee</th>
-                <th>Currency</th>
+                <th>Minimum Withdrawal</th>
               </tr>
             </thead>
             <tbody id="feesTableBody">
@@ -1561,7 +1852,7 @@
         >
           <i class="fas fa-lock"></i> Register Now - Only KSH 500
         </a>
-        <p style="margin-top: 40px; font-size: 1.2rem; opacity: 0.9">
+        <p style="margin-top: 30px; font-size: 1.1rem; opacity: 0.9">
           Includes KSH 300 Welcome Bonus | Instant Withdrawals | 24/7 Support
         </p>
       </div>
@@ -1648,18 +1939,28 @@
 
       // Data for Activation Fees
       const activationFees = [
-        { country: "Kenya", flag: "🇰🇪", fee: "500", currency: "KSH" },
-        { country: "Tanzania", flag: "🇹🇿", fee: "11,000", currency: "TZS" },
-        { country: "Uganda", flag: "🇺🇬", fee: "19,000", currency: "UGX" },
-        { country: "Rwanda", flag: "🇷🇼", fee: "6,500", currency: "RWF" },
-        { country: "Nigeria", flag: "🇳🇬", fee: "8,000", currency: "NGN" },
-        { country: "Ghana", flag: "🇬🇭", fee: "80", currency: "GHC" },
-        { country: "Ivory Coast", flag: "🇨🇮", fee: "4,100", currency: "XOF" },
-        { country: "Cameroon", flag: "🇨🇲", fee: "4,100", currency: "XOF" },
-        { country: "South Africa", flag: "🇿🇦", fee: "70", currency: "ZAR" },
-        { country: "Zambia", flag: "🇿🇲", fee: "130", currency: "ZK" },
-        { country: "Malawi", flag: "🇲🇼", fee: "26,000", currency: "MK" },
-        { country: "Botswana", flag: "🇧🇼", fee: "100", currency: "BWP" },
+        { country: "Kenya", flag: "🇰🇪", fee: "500", withdrawal: "600" },
+        {
+          country: "Tanzania",
+          flag: "🇹🇿",
+          fee: "11,000",
+          withdrawal: "12,000",
+        },
+        { country: "Uganda", flag: "🇺🇬", fee: "19,000", withdrawal: "20,000" },
+        { country: "Rwanda", flag: "🇷🇼", fee: "6,500", withdrawal: "6,000" },
+        { country: "Nigeria", flag: "🇳🇬", fee: "8,000", withdrawal: "10,000" },
+        { country: "Ghana", flag: "🇬🇭", fee: "80", withdrawal: "70" },
+        {
+          country: "Ivory Coast",
+          flag: "🇨🇮",
+          fee: "4,100",
+          withdrawal: "4,00",
+        },
+        { country: "Cameroon", flag: "🇨🇲", fee: "4,100", withdrawal: "4,000" },
+        { country: "South Africa", flag: "🇿🇦", fee: "70", withdrawal: "70" },
+        { country: "Zambia", flag: "🇿🇲", fee: "130", withdrawal: "120" },
+        { country: "Malawi", flag: "🇲🇼", fee: "26,000", withdrawal: "25,000" },
+        { country: "Botswana", flag: "🇧🇼", fee: "100", withdrawal: "100" },
       ];
 
       // DOM Elements
@@ -1770,7 +2071,7 @@
           row.innerHTML = `
             <td><span class="country-flag-small">${fee.flag}</span> ${fee.country}</td>
             <td><strong>${fee.fee}</strong></td>
-            <td>${fee.currency}</td>
+            <td>${fee.withdrawal}</td>
           `;
           feesTableBody.appendChild(row);
         });
@@ -1823,6 +2124,27 @@
 
         // Initial trigger
         animateOnScroll();
+
+        // Update grid columns based on screen size
+        function updateGridColumns() {
+          const introGrid = document.querySelector(".intro-grid");
+          const countriesGrid = document.querySelector(".countries-grid");
+
+          if (window.innerWidth <= 768) {
+            introGrid.style.gridTemplateColumns = "1fr";
+            countriesGrid.style.gridTemplateColumns = "repeat(2, 1fr)";
+          } else if (window.innerWidth <= 576) {
+            countriesGrid.style.gridTemplateColumns = "1fr";
+          } else {
+            introGrid.style.gridTemplateColumns = "repeat(2, 1fr)";
+            countriesGrid.style.gridTemplateColumns =
+              "repeat(auto-fill, minmax(280px, 1fr))";
+          }
+        }
+
+        // Update on resize
+        window.addEventListener("resize", updateGridColumns);
+        updateGridColumns(); // Initial call
       });
 
       // Table row hover effect
