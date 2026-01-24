@@ -11,7 +11,7 @@
 
     <link rel="icon" href="pictures/favicon.png" type="image/png" />
     <style>
-      /* Base Styles - Enhanced from Home Page */
+      /* Home Page */
       :root {
         --primary: #2563eb;
         --secondary: #7c3aed;
@@ -97,7 +97,7 @@
         z-index: 2;
       }
 
-      /* ENHANCED NAVIGATION - STICKY WITH GLASS EFFECT */
+      /* ENHANCED NAVIGATION  */
       nav {
         display: flex;
         justify-content: space-between;
@@ -165,7 +165,7 @@
         border-radius: var(--radius);
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(94, 44, 44, 0.2);
       }
 
       .logo:hover {
@@ -1535,7 +1535,7 @@
               <tr>
                 <th>Country</th>
                 <th>Activation Fee</th>
-                <th>Currency</th>
+                <th>Minimum Withdrawal</th>
               </tr>
             </thead>
             <tbody id="feesTableBody">
@@ -1648,18 +1648,28 @@
 
       // Data for Activation Fees
       const activationFees = [
-        { country: "Kenya", flag: "🇰🇪", fee: "500", currency: "KSH" },
-        { country: "Tanzania", flag: "🇹🇿", fee: "11,000", currency: "TZS" },
-        { country: "Uganda", flag: "🇺🇬", fee: "19,000", currency: "UGX" },
-        { country: "Rwanda", flag: "🇷🇼", fee: "6,500", currency: "RWF" },
-        { country: "Nigeria", flag: "🇳🇬", fee: "8,000", currency: "NGN" },
-        { country: "Ghana", flag: "🇬🇭", fee: "80", currency: "GHC" },
-        { country: "Ivory Coast", flag: "🇨🇮", fee: "4,100", currency: "XOF" },
-        { country: "Cameroon", flag: "🇨🇲", fee: "4,100", currency: "XOF" },
-        { country: "South Africa", flag: "🇿🇦", fee: "70", currency: "ZAR" },
-        { country: "Zambia", flag: "🇿🇲", fee: "130", currency: "ZK" },
-        { country: "Malawi", flag: "🇲🇼", fee: "26,000", currency: "MK" },
-        { country: "Botswana", flag: "🇧🇼", fee: "100", currency: "BWP" },
+        { country: "Kenya", flag: "🇰🇪", fee: "500", withdrawal: "600" },
+        {
+          country: "Tanzania",
+          flag: "🇹🇿",
+          fee: "11,000",
+          withdrawal: "12,000",
+        },
+        { country: "Uganda", flag: "🇺🇬", fee: "19,000", withdrawal: "20,000" },
+        { country: "Rwanda", flag: "🇷🇼", fee: "6,500", withdrawal: "6,000" },
+        { country: "Nigeria", flag: "🇳🇬", fee: "8,000", withdrawal: "10,000" },
+        { country: "Ghana", flag: "🇬🇭", fee: "80", withdrawal: "70" },
+        {
+          country: "Ivory Coast",
+          flag: "🇨🇮",
+          fee: "4,100",
+          withdrawal: "4,00",
+        },
+        { country: "Cameroon", flag: "🇨🇲", fee: "4,100", withdrawal: "4,000" },
+        { country: "South Africa", flag: "🇿🇦", fee: "70", withdrawal: "70" },
+        { country: "Zambia", flag: "🇿🇲", fee: "130", withdrawal: "120" },
+        { country: "Malawi", flag: "🇲🇼", fee: "26,000", withdrawal: "25,000" },
+        { country: "Botswana", flag: "🇧🇼", fee: "100", withdrawal: "100" },
       ];
 
       // DOM Elements
@@ -1770,7 +1780,7 @@
           row.innerHTML = `
             <td><span class="country-flag-small">${fee.flag}</span> ${fee.country}</td>
             <td><strong>${fee.fee}</strong></td>
-            <td>${fee.currency}</td>
+            <td>${fee.withdrawal}</td>
           `;
           feesTableBody.appendChild(row);
         });
