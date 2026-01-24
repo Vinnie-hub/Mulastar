@@ -1,0 +1,3027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mulastar Agencies | Your Gateway to Online Earning</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="icon" href="pictures/favicon.png" type="image/png" />
+    <style>
+      /* Base Styles */
+      :root {
+        --primary: #2563eb;
+        --secondary: #7c3aed;
+        --accent: #f59e0b;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --success: #10b981;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.2);
+        --radius: 12px;
+        --radius-lg: 20px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Enhanced Header */
+      header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        position: relative;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Hero Background Image */
+      .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2070&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center;
+        opacity: 0.15;
+        z-index: 1;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.9) 0%,
+          rgba(124, 58, 237, 0.9) 100%
+        );
+        z-index: 2;
+      }
+
+      /* Enhanced Navigation Bar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 40px;
+        position: relative;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        transition: var(--transition);
+      }
+
+      nav.scrolled {
+        background: rgba(37, 99, 235, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 15px 40px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .logo:hover {
+        transform: translateY(-2px);
+      }
+
+      .logo-icon {
+        background: linear-gradient(135deg, var(--accent), #ffd700);
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .logo-text span {
+        color: var(--accent);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      .nav-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-link::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .nav-link:hover::before {
+        left: 100%;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .nav-link.active {
+        background: var(--accent);
+        color: var(--dark);
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      }
+
+      .nav-cta {
+        background: linear-gradient(135deg, var(--accent), #ffd700);
+        color: var(--dark);
+        padding: 14px 32px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .nav-cta::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .nav-cta:hover::before {
+        left: 100%;
+      }
+
+      .nav-cta:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+      }
+
+      /* Enhanced Hero Section */
+      .hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px 20px 60px;
+        max-width: 1200px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 3;
+      }
+
+      .hero-content {
+        animation: slideUp 0.8s ease-out;
+        width: 100%;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 25px;
+        line-height: 1.1;
+        background: linear-gradient(135deg, white, #e2e8f0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .hero-subtitle {
+        font-size: 1.4rem;
+        opacity: 0.9;
+        margin-bottom: 40px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .hero-highlights {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+        flex-wrap: wrap;
+      }
+
+      .hero-highlight {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 25px;
+        border-radius: var(--radius);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: var(--transition);
+      }
+
+      .hero-highlight:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.15);
+        border-color: var(--accent);
+      }
+
+      .hero-highlight i {
+        color: var(--accent);
+        font-size: 1.2rem;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #ffd700);
+        color: var(--dark);
+        padding: 20px 45px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.2rem;
+        transition: var(--transition);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        padding: 20px 45px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: var(--transition);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        backdrop-filter: blur(10px);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-5px);
+        border-color: var(--accent);
+      }
+
+      .audio-section {
+        display: flex;
+        gap: 30px; /* Space between audio cards */
+        justify-content: center; /* Center horizontally */
+        margin-top: 50px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        flex-wrap: wrap; /* Wrap on small screens */
+        animation: fadeIn 1s ease-out 0.5s both;
+      }
+
+      .audio-card {
+        flex: 1 1 250px; /* Make responsive cards */
+        max-width: 300px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .audio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .audio-card h3 {
+        color: white;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      audio {
+        width: 100%;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 10px;
+      }
+
+      audio::-webkit-media-controls-panel {
+        background: linear-gradient(
+          135deg,
+          #6a11cb,
+          #2575fc
+        ); /* gradient color */
+        border-radius: 20px;
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Enhanced Categories Section */
+      .categories {
+        padding: 120px 0;
+        position: relative;
+      }
+
+      .categories::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 200px;
+        background: linear-gradient(to bottom, var(--primary), transparent);
+        opacity: 0.1;
+        z-index: -1;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 80px;
+        position: relative;
+      }
+
+      .section-title h2 {
+        font-size: 3.2rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        border-radius: 2px;
+      }
+
+      .section-title p {
+        color: #64748b;
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 30px auto 0;
+        line-height: 1.6;
+      }
+
+      /* Enhanced Responsive Grid */
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+        width: 100%;
+      }
+
+      @media (max-width: 1399px) {
+        .categories-grid {
+          grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+          gap: 25px;
+        }
+      }
+
+      @media (max-width: 1199px) {
+        .categories-grid {
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 25px;
+        }
+      }
+
+      @media (max-width: 991px) {
+        .categories-grid {
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 20px;
+        }
+
+        .hero h1 {
+          font-size: 3.2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .categories-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          max-width: 500px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .section-title h2 {
+          font-size: 2.5rem;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .categories-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.1rem;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .categories-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+          padding: 0 10px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .card {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 40px 30px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        animation: cardSlide 0.6s ease-out forwards;
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+      .card:nth-child(7) {
+        animation-delay: 0.7s;
+      }
+      .card:nth-child(8) {
+        animation-delay: 0.8s;
+      }
+      .card:nth-child(9) {
+        animation-delay: 0.9s;
+      }
+
+      @keyframes cardSlide {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+        transition: height 0.3s ease;
+      }
+
+      .card.highlight {
+        border: 2px solid var(--accent);
+        box-shadow: var(--shadow-xl);
+        transform: scale(1.05);
+        z-index: 2;
+      }
+
+      .card.highlight::before {
+        background: var(--accent);
+        height: 8px;
+      }
+
+      .card:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .card:hover::before {
+        height: 10px;
+      }
+
+      .card-icon {
+        font-size: 3.5rem;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        color: var(--dark);
+        line-height: 1.3;
+      }
+
+      .card-description {
+        color: #64748b;
+        margin-bottom: 30px;
+        line-height: 1.7;
+        flex-grow: 1;
+        font-size: 1.05rem;
+      }
+
+      .info-btn {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        padding: 16px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        width: 100%;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .info-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .info-btn:hover::before {
+        left: 100%;
+      }
+
+      .info-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+      }
+
+      /* Enhanced Features Section */
+      .features {
+        background: var(--light);
+        padding: 120px 0;
+        border-radius: 60px;
+        margin: 120px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .features::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(37, 99, 235, 0.05) 0%,
+          transparent 70%
+        );
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .feature {
+        text-align: center;
+        padding: 40px 30px;
+        background: white;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      .feature:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .feature-icon {
+        font-size: 3.5rem;
+        color: var(--primary);
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .feature h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .feature p {
+        color: #64748b;
+        line-height: 1.7;
+      }
+
+      /* Enhanced Testimonials */
+      .testimonials {
+        padding: 120px 0;
+        position: relative;
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 35px;
+        margin-top: 60px;
+      }
+
+      .testimonial-card {
+        background: white;
+        padding: 40px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .testimonial-card::before {
+        content: '"';
+        font-size: 6rem;
+        color: var(--primary);
+        opacity: 0.1;
+        position: absolute;
+        top: -30px;
+        left: 20px;
+        font-family: serif;
+      }
+
+      .testimonial-card p {
+        font-style: italic;
+        margin-bottom: 30px;
+        color: #475569;
+        line-height: 1.8;
+        font-size: 1.1rem;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .testimonial-author img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--primary);
+      }
+
+      .testimonial-author-info {
+        flex: 1;
+      }
+
+      .testimonial-author strong {
+        color: var(--dark);
+        font-size: 1.1rem;
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .testimonial-author span {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+
+      /* Enhanced FAQ */
+      .faq {
+        padding: 120px 0;
+        background: var(--light);
+        border-radius: 60px;
+        margin: 120px 0;
+      }
+
+      .faq-grid {
+        max-width: 900px;
+        margin: 60px auto 0;
+      }
+
+      .faq-item {
+        background: white;
+        margin-bottom: 20px;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .faq-item:hover {
+        box-shadow: var(--shadow-lg);
+      }
+
+      .faq-question {
+        padding: 30px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--dark);
+        transition: var(--transition);
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #f8fafc, white);
+      }
+
+      .faq-question:hover {
+        background: linear-gradient(135deg, #f1f5f9, #f8fafc);
+      }
+
+      .faq-question i {
+        transition: transform 0.3s ease;
+        color: var(--primary);
+        font-size: 1.2rem;
+      }
+
+      .faq-answer {
+        padding: 0 30px;
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          padding 0.4s ease;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 0 30px 30px;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      /* App Download Section */
+      .app-download {
+        padding: 100px 0;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border-radius: 60px;
+        margin: 100px 0;
+      }
+
+      .app-download .section-title h2,
+      .app-download .section-title p {
+        color: white;
+      }
+
+      .download-buttons {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        margin-top: 50px;
+        flex-wrap: wrap;
+      }
+
+      .store-btn {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 40px;
+        border-radius: var(--radius-lg);
+        text-decoration: none;
+        color: white;
+        font-size: 1.1rem;
+        transition: var(--transition);
+        min-width: 280px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .store-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 1;
+      }
+
+      .store-btn i {
+        font-size: 2.5rem;
+        z-index: 2;
+        position: relative;
+      }
+
+      .store-btn > div {
+        z-index: 2;
+        position: relative;
+      }
+
+      .store-btn.apple {
+        background: linear-gradient(135deg, #000000, #333333);
+      }
+
+      .store-btn.android {
+        background: linear-gradient(135deg, #3ddc84, #0f9d58);
+      }
+
+      .store-btn:hover {
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: var(--shadow-xl);
+      }
+
+      /* Contact Section */
+      .contact-section {
+        padding: 120px 0;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        margin-top: 60px;
+      }
+
+      .contact-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      .contact-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .contact-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .contact-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--dark);
+      }
+
+      .contact-card p {
+        color: #64748b;
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, var(--accent), #ffd700);
+        color: var(--dark);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+
+      /* Enhanced Mentor Section */
+      .mentor {
+        padding: 120px 0;
+        text-align: center;
+        position: relative;
+      }
+
+      .mentor::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 200px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(37, 99, 235, 0.05)
+        );
+        z-index: -1;
+      }
+
+      .mentor-card {
+        background: white;
+        padding: 60px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-xl);
+        max-width: 550px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mentor-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      .mentor-img-container {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 30px;
+      }
+
+      .mentor-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #e2e8f0;
+        transition: var(--transition);
+      }
+
+      .mentor-img-container::after {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        right: -10px;
+        bottom: -10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        z-index: -1;
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .mentor-card:hover .mentor-img {
+        transform: scale(1.05);
+        border-color: var(--primary);
+      }
+
+      .mentor-card h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--dark);
+      }
+
+      .mentor-title {
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+      }
+
+      .mentor-experience {
+        color: #64748b;
+        margin-bottom: 30px;
+        font-size: 1rem;
+      }
+
+      .mentor-quote {
+        font-style: italic;
+        color: #64748b;
+        margin-top: 30px;
+        padding: 20px;
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-radius: var(--radius);
+        position: relative;
+      }
+
+      .mentor-quote::before {
+        content: '"';
+        font-size: 3rem;
+        color: var(--primary);
+        opacity: 0.3;
+        position: absolute;
+        top: -20px;
+        left: 20px;
+        font-family: serif;
+      }
+
+      /* Enhanced Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 80px 0 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      .payments {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: var(--radius);
+        margin-bottom: 50px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .payments strong {
+        color: var(--accent);
+        font-size: 1.3rem;
+        display: block;
+        margin-top: 10px;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 50px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+      }
+
+      .footer-links a:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        color: #94a3b8;
+        font-size: 0.95rem;
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Enhanced Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+        animation: modalFadeIn 0.3s ease;
+      }
+
+      @keyframes modalFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: var(--radius-lg);
+        padding: 50px;
+        max-width: 700px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+        animation: modalSlideIn 0.4s ease;
+        box-shadow: var(--shadow-xl);
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .close {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        font-size: 32px;
+        cursor: pointer;
+        color: #64748b;
+        transition: var(--transition);
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #f1f5f9;
+      }
+
+      .close:hover {
+        background: #e2e8f0;
+        color: var(--dark);
+        transform: rotate(90deg);
+      }
+
+      #modalBody h2 {
+        color: var(--primary);
+        margin-bottom: 25px;
+        font-size: 2.2rem;
+        padding-bottom: 15px;
+        border-bottom: 3px solid
+          linear-gradient(to right, var(--primary), var(--secondary));
+        position: relative;
+      }
+
+      #modalBody h2::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(to right, var(--primary), var(--secondary));
+      }
+
+      #modalBody h3 {
+        color: var(--dark);
+        margin: 25px 0 15px;
+        font-size: 1.4rem;
+      }
+
+      #modalBody p {
+        color: #475569;
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      #modalBody ul {
+        margin: 20px 0;
+        padding-left: 25px;
+      }
+
+      #modalBody li {
+        margin-bottom: 15px;
+        color: #475569;
+        line-height: 1.6;
+        font-size: 1.1rem;
+        position: relative;
+      }
+
+      #modalBody li::before {
+        content: "✓";
+        position: absolute;
+        left: -25px;
+        color: var(--success);
+        font-weight: bold;
+      }
+
+      /* Mobile Menu Button */
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 1000;
+        padding: 10px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero h1 {
+          font-size: 3.2rem;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .nav-link {
+          padding: 8px 16px;
+          font-size: 0.95rem;
+        }
+
+        .nav-cta {
+          padding: 12px 24px;
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 20px;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 280px;
+          height: 100vh;
+          background: linear-gradient(135deg, var(--primary), var(--secondary));
+          flex-direction: column;
+          justify-content: flex-start;
+          padding: 100px 30px 30px;
+          transition: right 0.3s ease;
+          z-index: 999;
+          box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-links.active {
+          right: 0;
+        }
+
+        .nav-link {
+          width: 100%;
+          justify-content: flex-start;
+          padding: 15px 20px;
+          border-radius: 10px;
+          margin-bottom: 10px;
+        }
+
+        .nav-cta {
+          width: 100%;
+          margin-top: 20px;
+          justify-content: center;
+        }
+
+        .hero {
+          padding: 100px 20px 40px;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.2rem;
+        }
+
+        .section-title h2 {
+          font-size: 2.5rem;
+        }
+
+        .hero-btns {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+          max-width: 350px;
+          justify-content: center;
+        }
+
+        .features,
+        .faq {
+          margin: 80px 0;
+          border-radius: 40px;
+          padding: 80px 0;
+        }
+
+        .mentor-card {
+          padding: 40px 20px;
+        }
+
+        .store-btn {
+          min-width: 100%;
+        }
+
+        .testimonials-grid,
+        .features-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero-subtitle {
+          font-size: 1.1rem;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        .hero-highlight {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .card,
+        .feature,
+        .contact-card {
+          padding: 30px 20px;
+        }
+
+        .logo-text {
+          font-size: 1.8rem;
+        }
+
+        .logo-icon {
+          width: 40px;
+          height: 40px;
+        }
+
+        .modal-content {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Enhanced Header -->
+    <header>
+      <!-- Background Image and Overlay -->
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
+
+      <!-- Modern Navigation -->
+      <nav id="mainNav">
+        <div class="logo-container">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="logo-text">MULA<span>STAR</span></div>
+          </a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#features" class="nav-link">
+            <i class="fas fa-star"></i> Features
+          </a>
+          <a href="about.html" class="nav-link">
+            <i class="fas fa-info-circle"></i> About
+          </a>
+          <a
+            href="https://wa.me/254745656143?text=Hello%20Mentor%20Sydney,%20guide%20me%20through."
+            class="nav-cta"
+          >
+            <i class="fab fa-whatsapp"></i> WhatsApp Us
+          </a>
+          <a
+            href="https://mulastar.com/register.php?ref=Sydney"
+            class="nav-cta"
+          >
+            <i class="fas fa-rocket"></i> Join Now
+          </a>
+        </div>
+      </nav>
+
+      <!-- Enhanced Hero Section -->
+      <div class="hero container">
+        <div class="hero-content">
+          <h1>Unlock Your Online Earning Potential</h1>
+
+          <p class="hero-subtitle">
+            Your premier gateway to diverse online income streams. Join
+            thousands of Kenyans who are achieving financial freedom through our
+            platform. Start with just KSH 500 and earn daily!
+          </p>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight">
+              <i class="fas fa-bolt"></i>
+              <span>Instant Withdrawals</span>
+            </div>
+            <div class="hero-highlight">
+              <i class="fas fa-shield-alt"></i>
+              <span>100% Secure</span>
+            </div>
+            <div class="hero-highlight">
+              <i class="fas fa-gift"></i>
+              <span>KSH 300 Welcome Bonus</span>
+            </div>
+          </div>
+
+          <div class="hero-btns">
+            <a
+              href="https://mulastar.com/register.php?ref=Sydney"
+              class="btn-primary"
+            >
+              <i class="fas fa-lock"></i> Register Now - KSH 500
+            </a>
+            <a href="about.html" class="btn-secondary">
+              <i class="fas fa-play-circle"></i> About Mulastar
+            </a>
+          </div>
+
+          <div class="audio-section">
+            <div class="audio-card">
+              <h3>Audio Summary - English</h3>
+              <audio controls>
+                <source src="audio/kenya-audio.ogg" type="audio/mpeg" />
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+            <div class="audio-card">
+              <h3>Audio Summary - Kiswahili</h3>
+              <audio controls>
+                <source src="audio/tanzania-audio.ogg" type="audio/mpeg" />
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Enhanced Features Section -->
+    <section id="features" class="categories container">
+      <div class="section-title">
+        <h2>Ways to Earn with Mulastar</h2>
+        <p>
+          Discover multiple income streams designed for maximum earnings. Choose
+          from various methods that suit your skills and interests.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+        <!-- Welcome Bonus Card -->
+        <div class="card highlight">
+          <div class="card-icon">
+            <i class="fas fa-gift"></i>
+          </div>
+          <h3>Welcome Bonus</h3>
+          <p class="card-description">
+            Get KSH 300 Welcome Bonus instantly upon registration! Start earning
+            from day one with our special welcome offer.
+          </p>
+          <button onclick="showInfo('bonus')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Affiliate Marketing Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Affiliate Marketing</h3>
+          <p class="card-description">
+            3-level referral system with excellent payouts: Level 1: KSH 300 |
+            Level 2: KSH 100 | Level 3: KSH 50.
+          </p>
+          <button onclick="showInfo('affiliate')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Video Earnings Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fab fa-youtube"></i>
+          </div>
+          <h3>YouTube & TikTok</h3>
+          <p class="card-description">
+            Earn by watching videos on multiple platforms. Simple engagement
+            with content for passive income generation.
+          </p>
+          <button onclick="showInfo('videos')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Games & Casino Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-dice"></i>
+          </div>
+          <h3>Games & Casino</h3>
+          <p class="card-description">
+            Play chess, draughts, or spin & win games. Turn entertainment into
+            real earnings with our gaming platform.
+          </p>
+          <button onclick="showInfo('games')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Trivia Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Trivia Questions</h3>
+          <p class="card-description">
+            Test your knowledge with fun quizzes and trivia. Learn new things
+            while earning rewards daily.
+          </p>
+          <button onclick="showInfo('tasks')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Ads Clicking Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-mouse-pointer"></i>
+          </div>
+          <h3>Ads Clicking</h3>
+          <p class="card-description">
+            Simple clicks, instant earnings. Browse ads and get paid for your
+            time with our easy ad-clicking system.
+          </p>
+          <button onclick="showInfo('ads')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Forex & AI Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Forex & AI Chat</h3>
+          <p class="card-description">
+            Learn forex trading basics or earn by chatting with our advanced AI
+            assistant. Multiple earning opportunities.
+          </p>
+          <button onclick="showInfo('forex')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Digital Assets Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>Digital Assets</h3>
+          <p class="card-description">
+            Explore digital art marketplace and virtual real estate
+            opportunities. Invest in the growing digital economy.
+          </p>
+          <button onclick="showInfo('assets')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+
+        <!-- Reseller Card -->
+        <div class="card">
+          <div class="card-icon">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <h3>Social Media Reseller</h3>
+          <p class="card-description">
+            Sell social media services: YouTube views, TikTok likes, Instagram
+            followers and more. Build your own business.
+          </p>
+          <button onclick="showInfo('reseller')" class="info-btn">
+            <i class="fas fa-info-circle"></i> More Details
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose Mulastar?</h2>
+          <p>
+            We're built for your success with features designed specifically for
+            African earners
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>100% Legit & Secure</h3>
+            <p>
+              Registered company with real payouts and secure platform
+              operations across Africa.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Instant Withdrawals</h3>
+            <p>
+              Fast payments via M-Pesa, Airtel Money, T-Kash. No bank account
+              needed for quick access.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3>24/7 Support</h3>
+            <p>
+              Dedicated mentor support and customer service available whenever
+              you need help.
+            </p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>No Experience Needed</h3>
+            <p>
+              Complete training and mentorship provided. Start earning from day
+              one with our guidance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Testimonials -->
+    <section id="testimonials" class="testimonials container">
+      <div class="section-title">
+        <h2>Success Stories</h2>
+        <p>
+          Hear from our happy members across Kenya who are transforming their
+          lives
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p>
+            "Mulastar helped me understand online earning clearly. The
+            mentorship and support are real and genuine. I've been able to earn
+            consistently while working from home."
+          </p>
+          <div class="testimonial-author">
+            <img src="pictures/Robert.jpeg" alt="Robert" />
+            <div class="testimonial-author-info">
+              <strong>Robert K.</strong>
+              <span>Nairobi, 1 months with Mulastar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            "Easy withdrawals and clear system. I've been able to earn
+            consistently while learning new digital skills. The multiple income
+            streams make it possible to grow fast."
+          </p>
+          <div class="testimonial-author">
+            <img src="pictures/achieng.jpeg" alt="Achieng" />
+            <div class="testimonial-author-info">
+              <strong>Achieng O.</strong>
+              <span>Kisumu, 3 months with Mulastar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            "Started with just KSH 500, now earning daily. The platform is
+            user-friendly and the support team is always available. Highly
+            recommended for anyone looking to earn online."
+          </p>
+          <div class="testimonial-author">
+            <img src="pictures/Milly.jpeg" alt="Milly" />
+            <div class="testimonial-author-info">
+              <strong>Milly M.</strong>
+              <span>Mombasa, 2 months with Mulastar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced FAQ -->
+    <section id="faq" class="faq container">
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Get answers to common questions about Mulastar</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item active">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            How do I withdraw my earnings?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Withdrawals are processed instantly via M-Pesa, Airtel Money, or
+              T-Kash once you reach the minimum withdrawal threshold. Most
+              withdrawals are completed within minutes. We support all major
+              mobile money platforms in Kenya and other African countries.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Is Mulastar legit and registered?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Yes! Mulastar operates with full transparency and is registered in
+              multiple African countries including Kenya, Tanzania, Uganda,
+              Ghana, and more. We use local payment systems and maintain clear
+              communication with all members. All our operations are legal and
+              compliant.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Do I need previous experience?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              No experience is required. We provide complete training,
+              mentorship, and support to help you succeed. Our platform is
+              designed to be user-friendly for beginners with step-by-step
+              guides and video tutorials for every earning method.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            How much can I earn daily?
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Earnings vary based on your activity level and the methods you
+              choose. Active members can earn from KSH 500 to KSH 5,000+ daily
+              through multiple income streams available on our platform. Your
+              earning potential increases as you explore more earning methods.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced App Download Section -->
+    <section id="app" class="app-download">
+      <div class="container">
+        <div class="section-title">
+          <h2>Download Our Mobile App</h2>
+          <p>
+            Earn on the go with our user-friendly mobile application. Available
+            on both iOS and Android.
+          </p>
+        </div>
+
+        <div class="download-buttons">
+          <a
+            href="https://mulastar.com/register.php?ref=Sydney"
+            class="store-btn apple"
+          >
+            <i class="fab fa-apple"></i>
+            <div>
+              <div style="font-size: 0.8rem">Download on the</div>
+              <div style="font-weight: 700">App Store</div>
+            </div>
+          </a>
+
+          <a
+            href="https://mulastar.com/register.php?ref=Sydney"
+            class="store-btn android"
+          >
+            <i class="fab fa-google-play"></i>
+            <div>
+              <div style="font-size: 0.8rem">Get it on</div>
+              <div style="font-weight: 700">Google Play</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced Contact Section -->
+    <section id="contact" class="contact-section container">
+      <div class="section-title">
+        <h2>Get In Touch With Us</h2>
+        <p>We're here to help you succeed in your online earning journey</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3>WhatsApp Support</h3>
+          <p>24/7 instant support via WhatsApp with quick response times</p>
+          <a
+            href="https://wa.me/254745656143?text=Hello%20Mentor%20Sydney,%20guide%20me%20through."
+            class="btn btn-primary"
+          >
+            <i class="fab fa-whatsapp"></i> Chat Now
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Join Community</h3>
+          <p>Connect with other earners in our active WhatsApp community</p>
+          <a
+            href="https://chat.whatsapp.com/IiD1IYG2LFpDBwxpptb3n1"
+            class="btn btn-secondary"
+          >
+            <i class="fas fa-comments"></i> Join Group
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3>Call Support</h3>
+          <p>Direct phone support for immediate assistance and guidance</p>
+          <a href="tel:+254745656143" class="btn btn-primary">
+            <i class="fas fa-phone"></i> Call Now
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>Email Support</h3>
+          <p>Email us for detailed assistance and platform inquiries</p>
+          <a href="mailto:support@mulastar.com" class="btn btn-secondary">
+            <i class="fas fa-envelope"></i> Email Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor Section -->
+    <section class="mentor container">
+      <div class="section-title">
+        <h2>Your Personal Mentor</h2>
+        <p>Get direct support from our lead digital mentor</p>
+      </div>
+
+      <div class="mentor-card">
+        <div class="mentor-img-container">
+          <img
+            src="pictures/sydney.jpeg"
+            alt="Mentor Sydney"
+            class="mentor-img"
+            onerror="
+              this.src = 'https://randomuser.me/api/portraits/women/40.jpg'
+            "
+          />
+        </div>
+        <h3>Mentor Sydney</h3>
+        <p class="mentor-title">Lead Digital Mentor & Support Specialist</p>
+        <p class="mentor-experience">
+          With over 5 years experience in digital earning platforms
+        </p>
+
+        <div class="contact-info">
+          <p><i class="fas fa-phone"></i> Phone: 0745 656 143</p>
+          <p><i class="fab fa-whatsapp"></i> WhatsApp Support Available</p>
+        </div>
+
+        <p class="mentor-quote">
+          "I'm here to guide you through every step of your earning journey.
+          From registration to daily earnings, I'll be with you all the way to
+          ensure your success."
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="payments">
+          <p>
+            <i class="fas fa-lock"></i> Secure Payments via:
+            <br />
+            <strong>M-Pesa | Airtel Money | T-Kash</strong>
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home"><i class="fas fa-home"></i> Home</a>
+          <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+          <a href="#categories"
+            ><i class="fas fa-money-bill-wave"></i> Earnings</a
+          >
+          <a href="#contact"><i class="fas fa-headset"></i> Support</a>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; 2026 Mulastar Agencies. Let's make every click count towards
+            your financial freedom.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Enhanced Modal -->
+    <div id="infoModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      // Enhanced Info Data with More Details
+      const infoData = {
+        bonus: `<h2>Welcome Bonus - KSH 300</h2>
+                <p>Start your Mulastar journey with an instant KSH 300 bonus credited to your account immediately after registration! This bonus is designed to give you a head start in exploring our platform.</p>
+                
+                <h3>Key Benefits:</h3>
+                <ul>
+                    <li><strong>Instant Credit:</strong> Bonus is added to your account balance within 5 minutes of successful registration</li>
+                    <li><strong>No Strings Attached:</strong> Use it to explore any earning method without restrictions</li>
+                    <li><strong>Withdrawable:</strong> Can be withdrawn once you meet the minimum withdrawal threshold of KSH 500</li>
+                    <li><strong>One-time Offer:</strong> Available only for new registrations - one bonus per user</li>
+                    <li><strong>Platform Access:</strong> Immediate access to all basic earning features</li>
+                </ul>
+                
+                <h3>How to Claim:</h3>
+                <ol>
+                    <li>Complete registration with KSH 500 payment</li>
+                    <li>Verify your email and phone number</li>
+                    <li>Bonus is automatically credited to your account</li>
+                    <li>Start using it immediately in any earning section</li>
+                </ol>
+                
+                <p>This welcome bonus gives you immediate earning power and helps you understand our platform better.</p>`,
+
+        affiliate: `<h2>👥 Affiliate Marketing Program</h2>
+
+<p>
+  Mulastar offers an optional <strong>3-level affiliate program</strong> that rewards members
+  for sharing the platform responsibly. This feature allows you to earn additional income
+  alongside other non-referral earning methods.
+</p>
+
+<h3>💸 Commission Structure</h3>
+<ul>
+  <li><strong>Level 1 (Direct Referrals):</strong> Earn <strong>KSh 300</strong> per activated referral</li>
+  <li><strong>Level 2:</strong> Earn <strong>KSh 100</strong> from referrals made by your Level 1 members</li>
+  <li><strong>Level 3:</strong> Earn <strong>KSh 50</strong> from referrals made by your Level 2 members</li>
+</ul>
+
+<p><strong>📌 Commissions are credited instantly to your Mulastar wallet after successful activation.</strong></p>
+
+<p><strong>💳 Registration fee:</strong> KSh 500 (one-time) to activate account features.</p>
+
+<h3>⚙️ Program Features</h3>
+<ul>
+  <li>Real-time tracking: View referrals and earnings in your dashboard</li>
+  <li>Monthly bonuses: Performance-based rewards for active members</li>
+  <li>Team analytics: Monitor activity and growth</li>
+  <li>Structured levels: Earnings apply up to <strong>3 levels only</strong></li>
+  <li>Marketing tools: Access referral links and promotional materials</li>
+</ul>
+
+<h3>💡 Ethical Success Tips (Optional)</h3>
+<ul>
+  <li>Share your referral link on social platforms if comfortable</li>
+  <li>Educate your referrals honestly about the platform</li>
+  <li>Use official marketing materials only</li>
+  <li>Focus on building an active and informed team, not numbers</li>
+</ul>
+
+<p><strong>📌 Spamming and misleading promotions are not allowed.</strong></p>
+
+<h3>📊 Growth Principles from Top Earners</h3>
+<ul>
+  <li>Consistency over intensity (2–3 hours daily is enough)</li>
+  <li>Quality over quantity (active users matter more)</li>
+  <li>Track what works and improve continuously</li>
+  <li>Support your team — shared success lasts longer</li>
+  <li>Set realistic goals and measure progress</li>
+</ul>
+
+<h3>🔒 Important Notes</h3>
+<ul>
+  <li>Referrals are optional, not mandatory</li>
+  <li>Members can earn without inviting anyone</li>
+  <li>Affiliate commissions are bonus rewards, not the main income source</li>
+  <li>Mulastar is designed for small, consistent earnings, not get-rich-quick schemes</li>
+</ul>
+
+<h3>🎓 Mentorship &amp; Member Support</h3>
+<p>
+  Mulastar provides guided mentorship and structured support to help members
+  understand the platform and earn responsibly.
+</p>
+
+<h4>👤 Lead Mentor</h4>
+<ul>
+  <li><strong>Name:</strong> Mentor Sydney</li>
+  <li><strong>Role:</strong> Digital Mentor &amp; Member Support Lead</li>
+  <li><strong>Contact:</strong> +254 745 656 143</li>
+</ul>
+
+<p><strong>Mentorship covers:</strong></p>
+<ul>
+  <li>Platform navigation and usage</li>
+  <li>Understanding all earning methods</li>
+  <li>Ethical affiliate sharing</li>
+  <li>Account setup and withdrawals</li>
+  <li>Avoiding common beginner mistakes</li>
+</ul>
+
+<h3>📚 How Mentorship Works</h3>
+<ul>
+  <li>Onboarding guidance for new members</li>
+  <li>Step-by-step explanations for earning features</li>
+  <li>Support through:
+    <ul>
+      <li>WhatsApp support groups</li>
+      <li>Mentorship sessions</li>
+      <li>Platform guides and updates</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>📌 Mentorship focuses on education, not forced recruitment.</strong></p>
+
+<h3>💳 Withdrawal Information</h3>
+<ul>
+  <li><strong>Minimum withdrawal:</strong> KSh 600 (Kenya)</li>
+  <li>International withdrawal details are provided on the About page</li>
+  <li>Withdrawals are processed via <strong>M-Pesa</strong> or supported payment providers</li>
+  <li>Processing time may vary slightly depending on provider</li>
+</ul>
+`,
+
+        videos: `<h2>YouTube &amp; TikTok Video Earnings</h2>
+
+<h3>Watch Videos &amp; Earn Cash Directly to M-Pesa</h3>
+
+<p>
+  Turn your screen time into real money! Get paid for watching
+  <strong>YouTube, TikTok, and trending social media videos</strong>.
+  Earn <strong>KSh 5 – 20</strong> per video and withdraw instantly to
+  <strong>M-Pesa</strong>.
+</p>
+
+<p>
+  This is one of the easiest ways to start earning online,
+  even with <strong>no experience</strong>.
+</p>
+
+<h3>💡 Why You Get Paid</h3>
+<p>Brands and content creators pay Mulastar to boost:</p>
+<ul>
+  <li>Video views</li>
+  <li>Engagement (likes, comments, shares)</li>
+  <li>Content visibility</li>
+</ul>
+<p><strong>You earn by simply watching and engaging.</strong></p>
+
+<h3>🔄 How To Earn From Videos (4 Simple Steps)</h3>
+<ol>
+  <li>
+    <strong>Create an Account</strong><br>
+    Register using your phone number and activate your account with
+    <strong>KSh 500</strong> (one-time fee).
+  </li>
+  <li>
+    <strong>Login Daily</strong><br>
+    New videos are uploaded daily. Log in to your dashboard to access
+    available tasks.
+  </li>
+  <li>
+    <strong>Watch &amp; Engage</strong><br>
+    Watch short videos (<strong>30 seconds – 3 minutes</strong>)<br>
+    Like, comment, or share when required<br>
+    Earnings are added instantly
+  </li>
+  <li>
+    <strong>Withdraw to M-Pesa</strong><br>
+    Cash out anytime directly to your <strong>M-Pesa</strong> — fast and secure.
+  </li>
+</ol>
+
+<h3>📱 Supported Platforms</h3>
+<ul>
+  <li><strong>YouTube</strong> – Watch trending and sponsored videos</li>
+  <li><strong>TikTok</strong> – Short viral content</li>
+  <li><strong>Instagram Reels</strong> – Quick engagement tasks</li>
+  <li><strong>Facebook Videos</strong> – Monetized video views</li>
+</ul>
+
+<h3>📊 Earnings Breakdown</h3>
+<ul>
+  <li>Short videos: <strong>KSh 5 – 10</strong></li>
+  <li>Longer videos: <strong>KSh 10 – 20</strong></li>
+  <li>Special campaigns: <strong>Higher rates available</strong></li>
+</ul>
+
+<p><strong>📌 Earnings depend on:</strong></p>
+<ul>
+  <li>Video length</li>
+  <li>Engagement required</li>
+  <li>Daily availability</li>
+</ul>
+
+<h3>📅 Daily Opportunities</h3>
+<ul>
+  <li>50+ new videos daily</li>
+  <li>Multiple categories available</li>
+  <li>Flexible watching schedule</li>
+  <li>No fixed daily limit (depends on available tasks)</li>
+</ul>
+
+<p><strong>Perfect for earning during:</strong></p>
+<ul>
+  <li>✔ Breaks</li>
+  <li>✔ Commuting</li>
+  <li>✔ Free time</li>
+</ul>
+
+<h3>⭐ Why This Method Is Popular</h3>
+<ul>
+  <li>✔ No experience needed</li>
+  <li>✔ Beginner-friendly</li>
+  <li>✔ Work from anywhere</li>
+  <li>✔ Instant M-Pesa withdrawals</li>
+  <li>✔ Fun and stress-free</li>
+</ul>
+
+<h3>🚀 Start Watching. Start Earning.</h3>
+<p>
+  Get paid for what you already do every day.
+</p>
+`,
+
+        games: `<h2>🎮 Games &amp; Casino Earnings</h2>
+
+<h3>Play Games. Have Fun. Earn Real Money.</h3>
+
+<p>
+  Turn your gaming time into real cash! Mulastar offers
+  <strong>skill-based</strong> and <strong>luck-based</strong> games where you can earn
+  while enjoying exciting challenges. Withdraw your winnings instantly to
+  <strong>M-Pesa</strong>.
+</p>
+
+<p><strong>⚠️ Gaming is optional and should be done responsibly.</strong> It is for entertainment,
+not guaranteed income.</p>
+
+<h3>🧠 Skill-Based Games (Recommended for Beginners)</h3>
+<p>Earn based on skill, strategy, and performance — not luck.</p>
+
+<h4>Available Games &amp; Earnings</h4>
+<ul>
+  <li><strong>Chess</strong> – Strategic matches<br>💰 Earn <strong>KSh 50 – 200</strong> per win</li>
+  <li><strong>Checkers (Draughts)</strong> – Fast-paced classic<br>💰 Earn <strong>KSh 30 – 150</strong> per win</li>
+  <li><strong>Word Games</strong> – Vocabulary &amp; speed<br>💰 Earn <strong>KSh 20 – 100</strong> per game</li>
+  <li><strong>Puzzle Games</strong> – Brain challenges<br>💰 Earn <strong>KSh 10 – 200</strong> per level</li>
+  <li><strong>Trivia Quest</strong> – Answer questions<br>💰 Earn <strong>KSh 5 – 100</strong> per answer</li>
+  <li><strong>Soccer Challenge</strong> – Skill-based football games<br>💰 Earn <strong>KSh 20 – 500</strong> per goal</li>
+  <li><strong>Car Racer</strong> – Racing challenges<br>💰 Earn <strong>KSh 20 – 400</strong> per race</li>
+</ul>
+
+<p><strong>✅ Best for consistent, low-risk earning.</strong></p>
+
+<h3>🎰 Luck-Based &amp; Casino Games (Optional)</h3>
+<p>These games depend on chance. Higher risk, higher reward.</p>
+
+<h4>Available Casino Games</h4>
+<ul>
+  <li><strong>Spin &amp; Win</strong> – Daily free spins<br>💰 Win up to <strong>KSh 5,000</strong></li>
+  <li><strong>Wheel of Fortune</strong> – Multiple prize tiers</li>
+  <li><strong>Slot Games</strong> – Classic slots</li>
+  <li><strong>Coin Flip</strong> – Heads or tails<br>💰 Earn <strong>KSh 10 – 150</strong> per flip</li>
+  <li><strong>Dice Duel</strong> – Luck meets strategy<br>💰 Earn <strong>KSh 30 – 300</strong> per roll</li>
+  <li><strong>Aviator</strong> – Predict &amp; cash out early<br>💰 Earn <strong>KSh 100 – 5,000</strong> per game</li>
+</ul>
+
+<p><strong>⚠️ These games are optional and not recommended for beginners without guidance.</strong></p>
+
+<h3>🏆 Tournament System</h3>
+<ul>
+  <li>Daily cash tournaments</li>
+  <li>Weekly championships</li>
+  <li>Monthly leaderboard rewards</li>
+  <li>Special holiday events</li>
+</ul>
+
+<p>
+  Compete with players across <strong>Africa 🌍</strong>
+</p>
+
+<h3>🚀 How It Works (4 Simple Steps)</h3>
+<ol>
+  <li>
+    <strong>Sign Up &amp; Activate</strong><br>
+    Create your Mulastar account and activate with
+    <strong>KSh 500</strong> (one-time only).
+  </li>
+  <li>
+    <strong>Choose Your Game</strong><br>
+    Select from skill-based or luck-based games.
+  </li>
+  <li>
+    <strong>Play &amp; Earn</strong><br>
+    Win matches, complete challenges, or join tournaments.
+  </li>
+  <li>
+    <strong>Withdraw Instantly</strong><br>
+    Cash out anytime directly to <strong>M-Pesa</strong>.
+  </li>
+</ol>
+
+<h3>🛡️ Safety &amp; Responsible Gaming</h3>
+<p>Your safety comes first.</p>
+<ul>
+  <li>Daily play time limits</li>
+  <li>Loss limits available</li>
+  <li>Self-exclusion option</li>
+  <li>Age verification system</li>
+</ul>
+
+<p><strong>📌 Gaming should be fun, not stressful.</strong></p>
+
+<h3>⭐ Why People Love This Method</h3>
+<ul>
+  <li>✔ Fun &amp; interactive</li>
+  <li>✔ Instant withdrawals</li>
+  <li>✔ Skill-based options available</li>
+  <li>✔ Flexible playtime</li>
+  <li>✔ Full support &amp; mentorship</li>
+</ul>
+`,
+
+        tasks: `<h2>Sponsored Surveys on Mulastar</h2>
+                <p>Surveys on Mulastar are sponsored by verified research partners who pay the platform to collect anonymous user opinions for market research, product testing, and trend analysis.</p>
+                
+                <h3>Available Categories:</h3>
+                <p>Survey availability depends on daily demand and user activity. Common categories include:</p>
+                <ul>
+                    <li><strong>General Knowledge:</strong> Daily current affairs and general facts</li>
+                    <li><strong>Sports & Entertainment:</strong> Football, movies, music, celebrities</li>
+                    <li><strong>History & Geography:</strong> Historical facts and geographical knowledge</li>
+                    <li><strong>Science & Technology:</strong> Latest tech news and scientific facts</li>
+                    <li><strong>African Culture:</strong> Focus on African history and culture</li>
+                    <li><strong>Business & Finance:</strong> Financial literacy and business knowledge</li>
+                </ul>
+                
+                <h3>How Survey Earnings Work</h3>
+                <p>Each survey consists of 4 multiple-choice questions. Start earning in 3 simple steps:</p>
+                <ol>
+  <li>
+    <strong>Find Available Surveys</strong><br>
+    Log into your Mulastar account, navigate to the <strong>Surveys</strong> tab,
+    and click <strong>“Do Surveys”</strong> to view currently available tasks.
+  </li>
+
+  <li>
+    <strong>Take the Survey</strong><br>
+    Provide honest and accurate responses.<br>
+    Most surveys take <strong>3–5 minutes</strong> to complete.<br>
+    Survey availability depends on active research demand.
+  </li>
+
+  <li>
+    <strong>Get Paid</strong><br>
+    Each completed survey earns between <strong>KSh 5 – KSh 50</strong>,
+    depending on survey length and complexity.<br>
+    Earnings are credited instantly to your Mulastar wallet after successful completion.
+  </li>
+</ol>
+
+<p>
+  💳 Withdraw anytime via <strong>M-Pesa</strong> or other supported payment methods.
+</p>`,
+        ads: `<h2>Ads Clicking</h2>
+
+<p>
+  Advertisers pay Mulastar to receive genuine user engagement with their advertisements.
+  Ads Clicking is one of the simplest earning methods on the platform and is suitable for beginners.
+</p>
+
+<h3>🔄 How It Works</h3>
+<ol>
+  <li>Log into your Mulastar dashboard and open the <strong>“Click Ads”</strong> section</li>
+  <li>Browse available advertisements from different categories</li>
+  <li>Click an ad and view it for the required time (<strong>15–30 seconds</strong>)</li>
+  <li>Some ads may require a simple action, such as visiting a website</li>
+  <li>Upon successful completion, earnings are credited instantly to your account</li>
+</ol>
+
+<p><strong>📌 Only valid and complete actions are rewarded.</strong></p>
+
+<h3>📂 Ad Categories</h3>
+<ul>
+  <li><strong>E-commerce</strong> – Online shopping platforms</li>
+  <li><strong>Services</strong> – Local and digital service providers</li>
+  <li><strong>Education</strong> – Online courses and training platforms</li>
+  <li><strong>Entertainment</strong> – Movies, music, and gaming services</li>
+  <li><strong>Finance</strong> – Banking, fintech, and financial products</li>
+</ul>
+
+<h3>💰 Earning Rates</h3>
+<p>Earnings vary depending on the ad type and engagement required:</p>
+<ul>
+  <li>Simple clicks: <strong>KSh 2 – 5</strong> per ad</li>
+  <li>Extended views: <strong>KSh 5 – 10</strong> per ad</li>
+  <li>Task completion: <strong>KSh 10 – 20</strong> per task</li>
+  <li>Special campaigns: <strong>Up to KSh 50</strong> per valid action</li>
+</ul>
+
+<p><strong>📊 Rates depend on advertiser demand and campaign type.</strong></p>
+
+<h3>⏱️ Daily Limits &amp; Availability</h3>
+<ul>
+  <li>5–20 ads are uploaded daily</li>
+  <li>Ads refresh every 24 hours</li>
+  <li>Consistent and compliant users may access higher-value campaigns</li>
+</ul>
+
+<h3>✅ Benefits</h3>
+<ul>
+  <li>No experience required</li>
+  <li>Work from anywhere</li>
+  <li>Flexible timing</li>
+  <li>Instant wallet credit</li>
+  <li>Learn about new products and services</li>
+</ul>
+
+<h3>🚀 Getting Started</h3>
+<p>
+  Ads Clicking is a great starting point for new members.
+  It helps you understand how the platform works while building confidence
+  and consistent earnings.
+</p>
+`,
+
+        forex: `<h2>💹 Forex Trading &amp; AI Chat Earnings</h2>
+
+<p>
+  Two advanced earning methods in one section – learn financial trading or engage
+  with AI technology. Both are optional and designed for members who want to
+  diversify their online earnings.
+</p>
+
+<h3>📌 Risk Notice</h3>
+<p>
+  <strong>Forex trading involves significant risk.</strong> Only trade money you can
+  afford to lose. Start with the <strong>demo account</strong> to practice and learn
+  before investing real money.
+</p>
+<p>
+  <strong>AI Chat earnings are low-risk and beginner-friendly.</strong>
+</p>
+
+<h3>💰 Forex Trading Platform</h3>
+<h4>Master Forex from Zero to Profit</h4>
+
+<p>
+  Learn real-world trading with guided mentorship and practical experience.
+</p>
+
+<h4>Getting Started</h4>
+<ul>
+  <li><strong>Beginner Tutorials</strong> – Step-by-step video courses</li>
+  <li><strong>Demo Account</strong> – KSh 10,000 virtual balance to practice</li>
+  <li><strong>Live Trading</strong> – Start with as little as <strong>KSh 500</strong></li>
+  <li><strong>Market Analysis &amp; Tools</strong> – Charts, indicators, calculators</li>
+</ul>
+
+<h4>Available Trading Assets</h4>
+<ul>
+  <li><strong>Major currency pairs:</strong> USD/KES, EUR/USD, GBP/USD</li>
+  <li><strong>African currencies:</strong> KES, TZS, UGX, GHS, NGN</li>
+  <li><strong>Cryptocurrency:</strong> BTC/USD, ETH/USD</li>
+  <li><strong>Commodities:</strong> Gold, Oil, Silver</li>
+</ul>
+
+<h4>Why Mulastar Forex?</h4>
+<ul>
+  <li>Structured curriculum from beginner → advanced</li>
+  <li>Weekly live mentorship with professional traders</li>
+  <li>Practice with virtual money before real funds</li>
+  <li>Active trading community</li>
+  <li>Mobile-friendly learning – anywhere, anytime</li>
+  <li>Earn a recognized certification after completion</li>
+</ul>
+
+<h3>🤖 AI Chat Earnings</h3>
+<p>
+  Earn while chatting with Mulastar AI. Perfect for beginners.
+</p>
+
+<h4>How It Works</h4>
+<ul>
+  <li><strong>Topics:</strong> Technology, Lifestyle, Education, Entertainment</li>
+  <li><strong>Tasks:</strong> Help train our AI, write stories, or practice English</li>
+  <li><strong>Earnings:</strong> <strong>KSh 5 – 20</strong> per meaningful conversation</li>
+</ul>
+
+<h4>Benefits</h4>
+<ul>
+  <li>Low-risk and beginner-friendly</li>
+  <li>Instant payouts to your Mulastar wallet / M-Pesa</li>
+  <li>Flexible schedule – chat anytime</li>
+</ul>
+
+<h3>⚡ Safety &amp; Support</h3>
+<ul>
+  <li><strong>Forex:</strong> Stop-loss orders, beginner withdrawal limits, educational resources</li>
+  <li><strong>AI Chat:</strong> Low-risk, instant earnings</li>
+  <li>24/7 platform monitoring and mentorship available</li>
+</ul>
+
+<h3>🚀 Start Learning &amp; Earning</h3>
+<ol>
+  <li>Sign up with <strong>KSh 500</strong> activation fee</li>
+  <li>Choose <strong>Forex</strong> or <strong>AI Chat</strong></li>
+  <li>Practice, earn, and withdraw instantly</li>
+</ol>
+
+<h3>🧠 Trust Signals</h3>
+<ul>
+  <li>Risk disclaimer shown upfront</li>
+  <li>Clear separation of high-risk (Forex) vs low-risk (AI Chat)</li>
+  <li>Mentorship and instant withdrawals highlighted</li>
+  <li>Beginner-friendly explanations</li>
+</ul>
+`,
+
+        assets: `<h2>Digital Assets Marketplace</h2>
+                <p>Enter the world of digital ownership and virtual real estate! Be part of the digital economy revolution.</p>
+                
+                <h3>Digital Art Marketplace:</h3>
+                <ul>
+                    <li><strong>Buy & Sell:</strong> Purchase digital artwork from African artists</li>
+                    <li><strong>Artist Support:</strong> 85% commission goes to original artists</li>
+                    <li><strong>Royalty System:</strong> Earn 5% royalty on every resale of your purchased art</li>
+                    <li><strong>Curated Collections:</strong> Hand-picked artworks from emerging artists</li>
+                    <li><strong>Limited Editions:</strong> Exclusive digital art with limited copies</li>
+                </ul>
+                
+                <h3>Virtual Real Estate:</h3>
+                <ul>
+                    <li><strong>Domain Names:</strong> Buy and sell premium domain names</li>
+                    <li><strong>Digital Websites:</strong> Purchase established websites with traffic</li>
+                    <li><strong>Virtual Land:</strong> Own land in metaverse platforms</li>
+                    <li><strong>Digital Properties:</strong> Virtual buildings and structures</li>
+                    <li><strong>Rental Income:</strong> Earn monthly rent from your digital properties</li>
+                </ul>
+                
+                <h3>Investment Opportunities:</h3>
+                <ul>
+                    <li><strong>Low Entry:</strong> Start with as little as KSH 500</li>
+                    <li><strong>High Growth:</strong> Digital assets appreciate over time</li>
+                    <li><strong>Passive Income:</strong> Earn from rentals and royalties</li>
+                    <li><strong>Portfolio Diversification:</strong> Add digital assets to your investment mix</li>
+                </ul>
+                
+                <h3>Market Features:</h3>
+                <ul>
+                    <li>Secure blockchain verification</li>
+                    <li>Instant ownership transfer</li>
+                    <li>24/7 market access</li>
+                    <li>Price history and analytics</li>
+                    <li>Expert consultation available</li>
+                </ul>
+                
+                <p>This is the future of ownership! Get in early and build your digital asset portfolio.</p>`,
+
+        reseller: `<h2>Social Media Reseller Program</h2>
+                <p>Become a digital service provider and earn commissions! Build your own social media services business.</p>
+                
+                <h3>Services You Can Offer:</h3>
+                <ul>
+                    <li><strong>YouTube:</strong> Views (KSH 100/1K), Likes (KSH 50/100), Subscribers (KSH 500/100)</li>
+                    <li><strong>TikTok:</strong> Followers (KSH 80/100), Views (KSH 50/1K), Likes (KSH 40/100)</li>
+                    <li><strong>Instagram:</strong> Followers (KSH 70/100), Likes (KSH 30/100), Comments (KSH 20/10)</li>
+                    <li><strong>Twitter:</strong> Followers (KSH 60/100), Retweets (KSH 25/100), Likes (KSH 20/100)</li>
+                    <li><strong>Facebook:</strong> Page Likes (KSH 80/100), Followers (KSH 60/100)</li>
+                    <li><strong>WhatsApp/Telegram:</strong> Channel Members (KSH 100/100)</li>
+                </ul>
+                
+                <h3>How it Works:</h3>
+                <ol>
+                    <li>Get wholesale prices from Mulastar (50-70% discount)</li>
+                    <li>Set your own retail prices to clients</li>
+                    <li>Receive orders and payments from clients</li>
+                    <li>Place order on Mulastar with client details</li>
+                    <li>We deliver the service within 24 hours</li>
+                    <li>Keep the profit difference (30-50% margin)</li>
+                </ol>
+                
+                <h3>Reseller Benefits:</h3>
+                <ul>
+                    <li><strong>Dashboard:</strong> Manage all orders and clients in one place</li>
+                    <li><strong>Real-time Tracking:</strong> Monitor service delivery progress</li>
+                    <li><strong>Marketing Materials:</strong> Get ready-made ads and promotions</li>
+                    <li><strong>Customer Support:</strong> We handle all customer inquiries</li>
+                    <li><strong>Training:</strong> Free training on social media marketing</li>
+                </ul>
+                
+                <h3>Target Market:</h3>
+                <ul>
+                    <li>Small businesses needing social media presence</li>
+                    <li>Influencers and content creators</li>
+                    <li>Digital marketing agencies</li>
+                    <li>Individuals wanting to grow their personal brand</li>
+                    <li>Music artists and entertainers</li>
+                </ul>
+                
+                <p><strong>Perfect for:</strong> Digital marketers, social media managers, influencers, students, and anyone with a network! Start your digital services business today.</p>`,
+      };
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navLinks = document.getElementById("navLinks");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Enhanced Modal Functions
+      function showInfo(category) {
+        const modal = document.getElementById("infoModal");
+        const body = document.getElementById("modalBody");
+
+        if (infoData[category]) {
+          body.innerHTML = infoData[category];
+          modal.style.display = "flex";
+          document.body.style.overflow = "hidden";
+
+          // Add animation class
+          modal.classList.add("active");
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("infoModal");
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+        modal.classList.remove("active");
+      }
+
+      // Enhanced FAQ Toggle Function
+      function toggleFAQ(element) {
+        const faqItem = element.parentElement;
+        faqItem.classList.toggle("active");
+      }
+
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const nav = document.getElementById("mainNav");
+        if (window.scrollY > 100) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("infoModal");
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      // Smooth scrolling for navigation links
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add smooth scrolling for all links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            if (this.getAttribute("href") === "#") return;
+
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 100,
+                behavior: "smooth",
+              });
+
+              // Close mobile menu if open
+              navLinks.classList.remove("active");
+            }
+          });
+        });
+
+        // Update active nav link on scroll
+        const sections = document.querySelectorAll("section[id]");
+        const navLinksElements = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", function () {
+          let current = "";
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop - 150;
+            const sectionHeight = section.clientHeight;
+
+            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          navLinksElements.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${current}`) {
+              link.classList.add("active");
+            }
+          });
+        });
+
+        // Initialize animations
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -100px 0px",
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        }, observerOptions);
+
+        // Observe cards for animation
+        document
+          .querySelectorAll(".card, .feature, .testimonial-card, .contact-card")
+          .forEach((el) => {
+            observer.observe(el);
+          });
+      });
+
+      // Initialize feature items with opacity
+      document.querySelectorAll(".card").forEach((item) => {
+        item.style.opacity = "0";
+        item.style.transform = "translateY(10px)";
+        item.style.transition =
+          "opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease";
+      });
+    </script>
+  </body>
+</html>
